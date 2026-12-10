@@ -162,7 +162,7 @@ El parámetro `filters` acepta una lista de objetos con esta estructura:
 ```json
 {
   "key": "chain",
-  "values": ["Ahumada", "Cruz Verde"]
+  "values": ["ahumada", "cruz-verde"]
 }
 ```
 
@@ -174,7 +174,7 @@ El parámetro `filters` acepta una lista de objetos con esta estructura:
 
 - `chain`
   - Descripción: cadenas de retail o farmacias.
-  - Ejemplo: `["Ahumada", "Cruz Verde"]`
+  - Ejemplo: `["ahumada", "cruz-verde"]` (ver "Valores del filtro `chain`")
 
 - `categoria`
   - Ejemplo: `["Medicamentos"]`
@@ -198,6 +198,30 @@ El parámetro `filters` acepta una lista de objetos con esta estructura:
   - Ejemplo: `["Abrilar Jbe. x 100 ml"]`
 
 
+### 10.2 Valores del filtro `chain`
+
+Cada cadena se identifica por su **clave** (`key`): un texto fijo en minúsculas que no cambia aunque cambie el nombre con que se muestra la cadena. Es el valor recomendado:
+
+| Cadena | Valor para `chain` |
+|---|---|
+| Ahumada | `ahumada` |
+| Cruz Verde | `cruz-verde` |
+| Salcobrand | `salcobrand` |
+| Dr. Simi | `dr-simi` |
+| Ecofarmacias | `ecofarmacias-cl` |
+| Ligafarmacia | `ligafarmacia` |
+| Farmex | `farmex` |
+| Cofar | `cofar` |
+| Cugat | `cugat` |
+| Profar | `profar` |
+| Lider | `lider` |
+| Jumbo | `jumbo` |
+| Tottus | `tottus` |
+| Santa Isabel | `santa-isabel` |
+| Unimarc | `unimarc` |
+
+Por compatibilidad también se acepta el nombre de la cadena sin importar mayúsculas, espacios o guiones (`"Cruz-Verde"`, `"Cruz Verde"`, `"CRUZ VERDE"`), de modo que las integraciones existentes siguen funcionando. Un valor que no corresponde a ninguna cadena no devuelve resultados para ese filtro.
+
 ## 11. Ejemplo de request
 
 ```json
@@ -213,7 +237,7 @@ El parámetro `filters` acepta una lista de objetos con esta estructura:
   "filters": [
     {
       "key": "chain",
-      "values": ["Ahumada", "Cruz Verde", "Salcobrand", "Ligafarmacia", "Cofar"]
+      "values": ["ahumada", "cruz-verde", "salcobrand", "ligafarmacia", "cofar"]
     }
   ]
 }

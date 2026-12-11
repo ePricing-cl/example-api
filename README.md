@@ -114,7 +114,7 @@ Ejemplo simplificado:
 	"filters": [
 		{
 			"key": "chain",
-			"values": ["Ahumada", "Cruz Verde"]
+			"values": ["ahumada", "cruz-verde"]
 		}
 	]
 }
@@ -154,7 +154,7 @@ Estructura general:
 ```json
 {
 	"key": "chain",
-	"values": ["Ahumada", "Cruz Verde"]
+	"values": ["ahumada", "cruz-verde"]
 }
 ```
 
@@ -163,7 +163,7 @@ Estructura general:
 - `market`: segmento de mercado específico.
 	- Ejemplo: `["Aciclovir Jarabe 200 (100)"]`
 - `chain`: cadenas de retail o farmacias.
-	- Ejemplo: `["Ahumada", "Cruz Verde"]`
+	- Ejemplo: `["ahumada", "cruz-verde"]` (ver "Valores del filtro `chain`")
 
 ### Atributos de producto
 
@@ -192,11 +192,35 @@ Estos filtros permiten granular la búsqueda según características técnicas d
 
 En el ejemplo incluido se usa un filtro por cadena (`chain`) con los siguientes valores:
 
-- `Ahumada`
-- `Cruz Verde`
-- `Salcobrand`
-- `Ligafarmacia`
-- `Cofar`
+- `ahumada`
+- `cruz-verde`
+- `salcobrand`
+- `ligafarmacia`
+- `cofar`
+
+#### Valores del filtro `chain`
+
+Cada cadena se identifica por su **clave** (`key`): un texto fijo en minúsculas que no cambia aunque cambie el nombre con que se muestra la cadena. Es el valor recomendado:
+
+| Cadena | Valor para `chain` |
+|---|---|
+| Ahumada | `ahumada` |
+| Cruz Verde | `cruz-verde` |
+| Salcobrand | `salcobrand` |
+| Dr. Simi | `dr-simi` |
+| EcoFarmacias | `ecofarmacias-cl` |
+| Ligafarmacia | `ligafarmacia` |
+| Farmex | `farmex` |
+| Cofar | `cofar` |
+| Cugat | `cugat` |
+| Profar | `profar` |
+| Lider | `lider` |
+| Jumbo | `jumbo` |
+| Tottus | `tottus` |
+| Santa Isabel | `santa-isabel` |
+| Unimarc | `unimarc` |
+
+Por compatibilidad también se acepta el nombre de la cadena sin importar mayúsculas, espacios o guiones (`"Cruz-Verde"`, `"Cruz Verde"`, `"CRUZ VERDE"`), de modo que las integraciones existentes siguen funcionando. Un valor que no corresponde a ninguna cadena no devuelve resultados para ese filtro.
 
 El payload puede ajustarse según las necesidades funcionales del cliente y según los filtros o habilitaciones disponibles en la API.
 

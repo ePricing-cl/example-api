@@ -208,7 +208,7 @@ Cada cadena se identifica por su **clave** (`key`): un texto fijo en minúsculas
 | Cruz Verde | `cruz-verde` |
 | Salcobrand | `salcobrand` |
 | Dr. Simi | `dr-simi` |
-| Ecofarmacias | `ecofarmacias-cl` |
+| EcoFarmacias | `ecofarmacias-cl` |
 | Ligafarmacia | `ligafarmacia` |
 | Farmex | `farmex` |
 | Cofar | `cofar` |
